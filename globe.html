@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080b0d" />
+    <title>时空观念 · 世界历史时间地图</title>
+    <link rel="stylesheet" href="./world-1000.css?v=14" />
+  </head>
+  <body>
+    <main class="experience-shell">
+      <section class="globe-stage" aria-label="世界历史时间地图">
+        <canvas id="globeCanvas"></canvas>
+        <div id="eventPinLayer" class="event-pin-layer" aria-label="历史事件标记"></div>
+        <div id="capitalPinLayer" class="capital-pin-layer" aria-label="历史首都标记"></div>
+
+        <header class="experience-header">
+          <a class="back-link" href="./index.html" aria-label="返回作品集">←</a>
+          <div class="mini-brand">
+            <strong>时空观念</strong>
+            <span>WORLD HISTORY ATLAS</span>
+          </div>
+          <button id="panelToggle" class="panel-toggle" type="button" aria-label="打开或收起知识面板">阅</button>
+        </header>
+
+        <div class="title-block">
+          <p id="eraKicker" class="eyebrow">中古世界 · 多中心秩序</p>
+          <h1 id="heroYear">公元 1000</h1>
+          <p id="heroTitle">许多个世界，正在同一年运转</p>
+          <p id="observationMeta" class="observation-meta">正在定位历史观察年份与资料节点…</p>
+        </div>
+
+        <div id="mapInspector" class="map-inspector" hidden>
+          <span id="mapInspectorEra">地图识别</span>
+          <strong id="mapInspectorName"></strong>
+          <small id="mapInspectorPrecision"></small>
+        </div>
+
+        <div class="globe-tools" aria-label="地球控制">
+          <button id="autoRotateButton" class="icon-control" type="button" title="自动旋转" aria-label="自动旋转">↻</button>
+          <button id="resetViewButton" class="icon-control" type="button" title="恢复全局视角" aria-label="恢复全局视角">⌖</button>
+          <button id="zoomInButton" class="icon-control" type="button" title="放大" aria-label="放大">＋</button>
+          <button id="zoomOutButton" class="icon-control" type="button" title="缩小" aria-label="缩小">−</button>
+        </div>
+
+        <div class="map-mode" aria-label="地图图层">
+          <button data-map-mode="terrain" type="button">边界</button>
+          <button data-map-mode="overlay" class="is-active" type="button">版图</button>
+          <button data-map-mode="polities" type="button">高对比</button>
+        </div>
+
+        <div class="reference-layers" aria-label="参考坐标图层">
+          <button id="curatedReferenceToggle" type="button" aria-pressed="false" title="显示完整历史快照轮廓；不同线型区分已核政权、文化范围和待考区域">政权参考</button>
+          <button id="ancientPlacesToggle" type="button" aria-pressed="false">古代地点</button>
+          <button id="cityReferencesToggle" type="button" aria-pressed="false">城市参照</button>
+        </div>
+
+        <div class="boundary-legend">
+          <span><i class="firm"></i>较明确范围</span>
+          <span><i class="fuzzy"></i>约略范围</span>
+          <button id="sourceInfoButton" type="button">数据说明</button>
+        </div>
+
+        <section class="time-dock" aria-label="历史时间轴">
+          <div class="time-dock-heading">
+            <div>
+              <span>拖动时间</span>
+              <strong id="timelineYear">公元 1000 年</strong>
+            </div>
+            <p id="timelineHint">宋辽并立，欧亚大陆由贸易、战争与宗教网络重新连接</p>
+            <div class="timeline-actions">
+              <label class="year-jump">
+                <input id="yearSearch" type="text" inputmode="numeric" placeholder="年份" aria-label="输入要定位的年份" />
+                <button id="jumpYearButton" type="button" title="定位年份" aria-label="定位年份">↵</button>
+              </label>
+              <button id="playTimelineButton" class="play-button" type="button" aria-label="播放时间轴">▶</button>
+            </div>
+          </div>
+          <div class="timeline-control">
+            <button id="previousYearButton" type="button" aria-label="上一个时间节点">‹</button>
+            <div class="range-wrap">
+              <input id="yearSlider" type="range" min="0" max="20" value="8" step="1" aria-label="选择历史年份" />
+              <div id="timelineTicks" class="timeline-ticks"></div>
+            </div>
+            <button id="nextYearButton" type="button" aria-label="下一个时间节点">›</button>
+          </div>
+        </section>
+      </section>
+
+      <aside id="historyPanel" class="history-panel" aria-live="polite">
+        <div class="panel-topline">
+          <div>
+            <span id="panelEra">中古世界</span>
+            <strong id="panelYear">公元 1000 年</strong>
+          </div>
+          <button id="closePanelButton" class="panel-close" type="button" aria-label="收起知识面板">×</button>
+        </div>
+
+        <div class="panel-heading">
+          <p id="panelSubtitle">一个没有单一中心的世界</p>
+          <h2 id="panelTitle">宋、辽、拜占庭与伊斯兰诸政权并立</h2>
+          <div id="panelTags" class="panel-tags"></div>
+        </div>
+
+        <nav class="panel-tabs" aria-label="历史内容">
+          <button class="panel-tab" data-tab="overview" type="button">同年纵览</button>
+          <button class="panel-tab is-active" data-tab="events" type="button">本年事件</button>
+          <button class="panel-tab" data-tab="evidence" type="button">地图说明</button>
+        </nav>
+
+        <div class="panel-scroll">
+          <section class="panel-pane is-active" data-pane="overview">
+            <p id="leadNarrative" class="lead-narrative"></p>
+            <div id="worldThreads" class="world-threads"></div>
+            <div class="reading-cue">
+              <span>读图问题</span>
+              <p id="readingQuestion"></p>
+            </div>
+          </section>
+
+          <section class="panel-pane" data-pane="events">
+            <p id="eventListSummary" class="section-label">本年全部事件</p>
+            <div id="eventList" class="event-list"></div>
+          </section>
+
+          <section class="panel-pane" data-pane="evidence">
+            <p class="section-label">这张地图能告诉你什么</p>
+            <div class="evidence-copy">
+              <p>彩色范围来自公开历史地图数据的时代快照。它适合观察政权兴替和空间格局，不等于经过逐段考订的精确边界。</p>
+              <p>古代边疆常是税收、驻军、朝贡、迁徙与文化影响交叠的地带，并不总是一条清楚的线。图中的虚线和低透明度用于提醒这种不确定性。</p>
+              <p>拖动时间轴时，地图只引用该年份此前最近的资料快照；正文则解释该节点中值得比较的中国史与世界史线索。没有同年快照时，不把参照图视为确定疆域。</p>
+              <p>事件地点优先采用资料页坐标和事件发生地数据，其次采用历史地名匹配；尚未完成考证的条目会明确显示为“推定位置”。</p>
+            </div>
+            <div class="source-card">
+              <span>当前快照</span>
+              <strong id="snapshotFile">world_1000.geojson</strong>
+              <p id="snapshotCount">正在统计地图区域……</p>
+              <p id="snapshotMeta" class="snapshot-meta">正在核对观察年份与地图快照……</p>
+            </div>
+            <div class="source-card">
+              <span>事件坐标库</span>
+              <strong id="locationCoverage">正在读取坐标资料……</strong>
+              <p id="locationMethodSummary"></p>
+            </div>
+            <p class="data-credit">历史范围：historical-basemaps（GPL-3.0）· 古代地点：Pleiades（CC BY 3.0）· 城市参照：world-cities · 三维渲染：Three.js</p>
+          </section>
+
+        </div>
+      </aside>
+
+      <section id="polityDetail" class="polity-detail" aria-live="polite" hidden>
+        <button id="closePolityButton" type="button" aria-label="关闭政权资料">×</button>
+        <span id="polityDetailType">政权资料</span>
+        <h3 id="polityName"></h3>
+        <p id="polityAlias" class="polity-alias"></p>
+        <p id="politySummary" class="polity-summary"></p>
+        <dl id="polityFacts" class="polity-facts"></dl>
+        <p id="polityMeta"></p>
+      </section>
+
+      <div id="loadingScreen" class="loading-screen">
+        <div class="loading-mark">时空</div>
+        <p>正在展开历史地图</p>
+        <div class="loading-line"><span></span></div>
+      </div>
+    </main>
+
+    <script>
+      (() => {
+        const loadingScreen = document.getElementById("loadingScreen");
+        const showStartupFailure = (message) => {
+          if (!loadingScreen || loadingScreen.classList.contains("is-hidden")) return;
+          const copy = loadingScreen.querySelector("p");
+          if (!copy) return;
+          copy.innerHTML = `${message}<br><button type="button" onclick="location.reload()" style="margin-top:12px;padding:7px 12px;border:1px solid #9e7b3c;background:#fff;color:#4b3c20;cursor:pointer">重新加载</button>`;
+          loadingScreen.querySelector(".loading-line")?.remove();
+        };
+        window.addEventListener("error", () => showStartupFailure("地图脚本没有成功启动。请检查发布文件后重新加载。"));
+        window.addEventListener("unhandledrejection", () => showStartupFailure("地图资料读取失败。请重新加载，或检查发布文件是否完整。"));
+        window.setTimeout(() => showStartupFailure("地图加载时间过长，可能有文件未被上传。"), 20000);
+
+        const rawYear = new URLSearchParams(window.location.search).get("year");
+        const year = Number(rawYear);
+        if (!Number.isFinite(year) || rawYear === null) return;
+        const label = year < 0 ? `公元前 ${Math.abs(year)}` : `公元 ${year}`;
+        const heroYear = document.getElementById("heroYear");
+        const timelineYear = document.getElementById("timelineYear");
+        const panelYear = document.getElementById("panelYear");
+        if (heroYear) heroYear.textContent = label;
+        if (timelineYear) timelineYear.textContent = `${label} 年`;
+        if (panelYear) panelYear.textContent = `${label} 年 · 正在读取资料`;
+      })();
+    </script>
+  <script type="module" src="./world-1000.js?v=72"></script>
+  </body>
+</html>

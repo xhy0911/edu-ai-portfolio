@@ -1,0 +1,1 @@
+时空观念项目原作与教学概览图层。历史底图：github.com/aourednik/historical-basemaps（GPL-3.0，见 basemaps-license.txt）。Three.js Authors（MIT）。古地点参照：Pleiades；现代城市参照：GeoNames。公开作品集使用 AI 辅助编排。
