@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>乱世求治：百家争鸣互动推演</title>
+<style>
+:root{--bg:#090909;--card:#1f1912;--line:#3a2b1b;--gold:#d8ad55;--gold2:#f1d78a;--ink:#f5ead6;--muted:#b9aa90;--red:#ba4a3d;--green:#4aa56b;--blue:#4d8cc9;--purple:#8b6ed8}
+*{box-sizing:border-box;margin:0;padding:0}body{background:radial-gradient(circle at top,#21170c,#090909 55%,#050505);color:var(--ink);font-family:"Microsoft YaHei","SimSun",serif;overflow:hidden}#deck{width:100vw;height:100vh;position:relative}.slide{position:absolute;inset:0;display:none;padding:44px 60px 76px}.slide.active{display:block;animation:fade .2s ease-out}@keyframes fade{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:60px;letter-spacing:8px;color:var(--gold);line-height:1.18;text-shadow:0 6px 22px rgba(0,0,0,.5)}h2{font-size:40px;letter-spacing:3px;color:var(--gold);line-height:1.25;margin-bottom:18px}h3{font-size:24px;color:var(--gold2);margin-bottom:10px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;color:var(--muted);font-size:15px;letter-spacing:2px}.badge{border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--gold2);background:rgba(216,173,85,.06)}.center{height:74vh;display:flex;align-items:center;justify-content:center;text-align:center}.hero{max-width:1040px;border:1px solid var(--line);border-radius:28px;padding:60px;background:linear-gradient(145deg,rgba(216,173,85,.12),rgba(255,255,255,.02));box-shadow:0 24px 70px rgba(0,0,0,.45)}.sub{font-size:23px;color:var(--muted);line-height:1.8;margin-top:18px}.card{background:rgba(31,25,18,.9);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 14px 34px rgba(0,0,0,.28)}.card p,.card li{font-size:20px;line-height:1.85}.bigp{font-size:25px;line-height:1.9}.grid{display:grid;gap:18px}.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:repeat(3,1fr)}.grid4{grid-template-columns:repeat(4,1fr)}.quote{border-left:5px solid var(--gold);background:rgba(216,173,85,.08);padding:18px 22px;border-radius:12px;font-size:23px;line-height:1.8;margin-top:24px}.gold{color:var(--gold);font-weight:700}.muted{color:var(--muted)}table{width:100%;border-collapse:collapse;margin-top:18px;font-size:18px;background:rgba(20,16,12,.75);border-radius:14px;overflow:hidden}th,td{border:1px solid var(--line);padding:13px 14px;text-align:center;line-height:1.6}th{background:rgba(216,173,85,.14);color:var(--gold2)}.left{text-align:left}.diagram{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}.node{flex:1;text-align:center;border:1px solid var(--line);border-radius:18px;padding:22px 14px;background:rgba(31,25,18,.9);min-height:118px}.node .n{font-size:22px;color:var(--gold);font-weight:700;margin-bottom:8px}.node .d{font-size:17px;color:var(--muted);line-height:1.55}.arrow{font-size:28px;color:var(--gold)}.choicebox{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.btn{border:1px solid var(--line);background:#14100c;color:var(--ink);border-radius:14px;padding:16px 18px;font-size:19px;line-height:1.55;text-align:left;cursor:pointer;transition:.2s;font-family:inherit}.btn:hover{border-color:var(--gold);background:rgba(216,173,85,.1);transform:translateY(-1px)}.lb{display:inline-block;margin-right:9px;color:#111;background:var(--gold);padding:2px 9px;border-radius:5px;font-weight:700}.feedback{margin-top:18px;border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:16px;padding:20px 24px;background:rgba(10,10,10,.48);min-height:118px;font-size:20px;line-height:1.85}.ok{border-left-color:var(--green)}.blue{border-left-color:var(--blue)}.purple{border-left-color:var(--purple)}.warn{border-left-color:var(--red)}.board{font-family:"SimSun",serif;background:#0f0f0f;border:2px solid #4a3c24;border-radius:18px;padding:28px 38px;font-size:25px;line-height:1.85;white-space:pre-wrap}.nav{position:fixed;right:24px;bottom:24px;display:flex;gap:8px;z-index:20}.nav button{background:#17130e;color:var(--gold2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:16px;cursor:pointer}.slideNo{position:fixed;left:24px;bottom:22px;color:var(--muted);font-size:14px;z-index:20}.progress{position:fixed;left:0;bottom:0;height:5px;background:var(--gold);width:0%;z-index:22;transition:.25s}
+@media print{body{overflow:visible;background:#fff;color:#111}.slide{display:block;position:relative;page-break-after:always;height:100vh;background:#fff;color:#111}.nav,.progress,.slideNo{display:none}.card,.hero{box-shadow:none}.top,.badge,.muted{color:#555}h1,h2,h3,.gold{color:#7b4a00}.btn{color:#111}.board{color:#111;background:#fff}}
+</style>
+<style>@media screen{.slide{overflow:auto}}@media screen and (max-width:760px){.slide{padding:24px 16px 90px}.grid,.choicebox{grid-template-columns:1fr}.diagram{flex-direction:column}.center{height:auto}.hero,.board,.card{padding:18px}h1{font-size:38px}h2{font-size:30px}.nav{bottom:8px;right:6px}.slideNo{bottom:15px;left:8px}.card p,.quote,.bigp{font-size:18px}td,th{padding:5px}}</style></head>
+<body>
+<div id="deck">
+
+<section class="slide active">
+  <div class="center"><div class="hero">
+    <div class="badge" style="display:inline-block;margin-bottom:20px">七年级上册 · 第7课</div>
+    <h1>乱世求治</h1>
+    <div class="sub">《百家争鸣》互动推演<br>核心问题：如果你是战国国君，怎样治理国家？</div>
+  </div></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="badge">导入</span><span>问题意识</span></div>
+  <h2>为什么乱世会出现思想繁荣？</h2>
+  <div class="grid grid2">
+    <div class="card"><h3>时代现象</h3><p>春秋战国时期，战争频繁，社会动荡，旧秩序逐渐瓦解。</p></div>
+    <div class="card"><h3>本课问题</h3><p>老子、孔子、墨子、韩非等思想家，为什么都在思考“怎样治国”？</p></div>
+  </div>
+  <div class="quote">学习本课，不只记人物和观点，还要理解思想背后的时代问题。</div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="badge">时代背景</span><span>春秋战国社会大变革</span></div>
+  <h2>百家争鸣出现的原因</h2>
+  <div class="diagram">
+    <div class="node"><div class="n">经济变化</div><div class="d">铁制农具、牛耕推广，生产力发展</div></div><div class="arrow">→</div>
+    <div class="node"><div class="n">政治变化</div><div class="d">周王室衰微，诸侯争霸</div></div><div class="arrow">→</div>
+    <div class="node"><div class="n">社会变化</div><div class="d">士阶层活跃，各国招揽人才</div></div><div class="arrow">→</div>
+    <div class="node"><div class="n">思想变化</div><div class="d">不同学派提出不同方案</div></div>
+  </div>
+  <div class="quote">社会变了，旧办法不够用了，于是思想家提出新答案。</div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="badge">知识点一</span><span>老子与道家</span></div>
+  <h2>老子：顺应自然，无为而治</h2>
+  <div class="grid grid2">
+    <div class="card"><h3>人物</h3><p>老子是道家学派创始人，思想集中在《老子》，又称《道德经》。</p></div>
+    <div class="card"><h3>主张</h3><p>顺应自然；事物有对立面并能相互转化；政治上主张“无为而治”。</p></div>
+  </div>
+  <div class="quote">理解：无为而治不是“什么都不做”，而是反对统治者过度干预。</div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="badge">知识点二</span><span>孔子与儒家</span></div>
+  <h2>孔子：仁、礼、德政与教育</h2>
+  <div class="grid grid2">
+    <div class="card"><h3>政治思想</h3><p>核心思想是“仁”；主张以德治国，恢复礼制，要求统治者爱惜民力。</p></div>
+    <div class="card"><h3>教育贡献</h3><p>创办私学，主张“有教无类”；注重道德教育和文化知识教育。</p></div>
+  </div>
+  <div class="quote">理解：儒家关注的不只是个人品德，更是社会秩序的重建。</div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="badge">知识点三</span><span>战国诸子</span></div>
+  <h2>主要学派速览</h2>
+  <table>
+    <tr><th>学派</th><th>代表人物</th><th>主要主张</th><th>回应的问题</th></tr>
+    <tr><td>儒家</td><td>孟子、荀子</td><td>仁政、民本、礼法并用</td><td>秩序混乱、民心不稳</td></tr>
+    <tr><td>墨家</td><td>墨子</td><td>兼爱、非攻、尚贤、节用</td><td>战争频繁、民生困苦</td></tr>
+    <tr><td>道家</td><td>庄子</td><td>顺应自然，精神自由</td><td>过度干预、社会压迫</td></tr>
+    <tr><td>法家</td><td>韩非</td><td>以法治国，强化君权</td><td>国家贫弱、治理低效</td></tr>
+    <tr><td>兵家</td><td>孙武</td><td>研究战争规律</td><td>争霸战争的胜负问题</td></tr>
+  </table>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="badge">互动推演一</span><span>困局感知</span></div>
+  <h2>第一幕：你，就是战国国君</h2>
+  <div class="card"><p class="bigp">你的国家土地不大，人口不多。外有强敌，内有贵族争权，百姓疲惫，财政紧张。你必须先判断：国家最大的危机是什么？</p></div>
+  <div class="choicebox">
+    <button class="btn" onclick="crisis('外敌威胁严重。你更关注强兵、效率与国家生存。')"><span class="lb">A</span>外敌威胁，国家可能被吞并</button>
+    <button class="btn" onclick="crisis('百姓困苦。你更关注爱民、减负与民心稳定。')"><span class="lb">B</span>百姓困苦，民心不稳</button>
+    <button class="btn" onclick="crisis('社会失序。你更关注礼制、规范与秩序重建。')"><span class="lb">C</span>贵族专横，社会失序</button>
+    <button class="btn" onclick="crisis('国力衰弱。你更关注节用、生产和制度效率。')"><span class="lb">D</span>财政紧张，国力衰弱</button>
+  </div>
+  <div class="feedback" id="crisisOut">请点击一个选项。</div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="badge">互动推演二</span><span>治国选择</span></div>
+  <h2>第二幕：四种治国方案，你选哪一种？</h2>
+  <div class="choicebox">
+    <button class="btn" onclick="school('ru')"><span class="lb">儒</span>仁、礼、德政：重建秩序，争取民心</button>
+    <button class="btn" onclick="school('dao')"><span class="lb">道</span>无为而治：减少干预，休养生息</button>
+    <button class="btn" onclick="school('mo')"><span class="lb">墨</span>兼爱非攻：尚贤节用，关心民生</button>
+    <button class="btn" onclick="school('fa')"><span class="lb">法</span>以法治国：强化君权，提高效率</button>
+  </div>
+  <div class="feedback" id="schoolOut">请点击一种学派方案。</div>
+  <div id="secondChoice" class="choicebox" style="display:none"></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="badge">推演复盘</span><span>不同方案，不同效果</span></div>
+  <h2>各家思想的合理性与局限性</h2>
+  <table>
+    <tr><th>学派</th><th>初步效果</th><th>现实局限</th><th>判断</th></tr>
+    <tr><td>儒家</td><td>民心渐稳，秩序改善</td><td>短期强国较慢</td><td>重长期秩序</td></tr>
+    <tr><td>道家</td><td>百姓减负，社会休养</td><td>难应对争霸</td><td>适合休养生息</td></tr>
+    <tr><td>墨家</td><td>节用尚贤，关心民生</td><td>非攻难挡强敌</td><td>理想可贵，推行较难</td></tr>
+    <tr><td>法家</td><td>效率提升，国力增强</td><td>过严会加重压力</td><td>短期有效，需防高压</td></tr>
+  </table>
+  <div class="quote">不要问哪家绝对正确，要问它回应了什么时代问题。</div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="badge">难点突破</span><span>从记忆到理解</span></div>
+  <h2>百家争鸣到底“争”什么？</h2>
+  <div class="diagram">
+    <div class="node"><div class="n">共同背景</div><div class="d">社会大变革，旧秩序瓦解</div></div><div class="arrow">→</div>
+    <div class="node"><div class="n">共同问题</div><div class="d">如何治国、安民、强国</div></div><div class="arrow">→</div>
+    <div class="node"><div class="n">不同答案</div><div class="d">儒、道、墨、法各有主张</div></div><div class="arrow">→</div>
+    <div class="node"><div class="n">思想繁荣</div><div class="d">争辩交流，相互影响</div></div>
+  </div>
+  <div class="quote">百家争鸣之“争”，争的是治国之道；百家争鸣之“鸣”，鸣的是时代之声。</div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="badge">课堂检测</span><span>即时巩固</span></div>
+  <h2>三道题检测</h2>
+  <div class="grid grid3">
+    <div class="card"><h3>1. 连线</h3><p>孔子—儒家—仁<br>老子—道家—无为<br>墨子—墨家—兼爱非攻<br>韩非—法家—以法治国</p></div>
+    <div class="card"><h3>2. 解释</h3><p>为什么百家争鸣出现在春秋战国时期？</p></div>
+    <div class="card"><h3>3. 判断</h3><p>“法家最有用，所以其他学派都没有价值。”这个说法对吗？为什么？</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="badge">课堂小结</span><span>知识结构</span></div>
+  <h2>本课小结</h2>
+  <div class="grid grid2">
+    <div class="card"><h3>一条主线</h3><p>社会大变革 → 各国求治 → 诸子献策 → 百家争鸣。</p></div>
+    <div class="card"><h3>一个理解</h3><p>诸子百家不是孤立观点，而是对时代问题的不同回应。</p></div>
+    <div class="card"><h3>一组知识</h3><p>儒家、道家、墨家、法家、兵家等代表人物和主张。</p></div>
+    <div class="card"><h3>一个意义</h3><p>百家争鸣是我国古代第一次思想文化发展的高峰。</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="badge">板书</span><span>课堂收束</span></div>
+  <h2>板书设计</h2>
+  <div class="board">第7课  百家争鸣
+
+一、时代背景
+社会动荡  诸侯争霸  制度变革  各国求治
+
+二、主要学派
+儒家：仁、礼、德政
+道家：顺应自然，无为而治
+墨家：兼爱、非攻、尚贤、节用
+法家：以法治国，强化君权
+兵家：研究战争规律
+
+三、历史意义
+百家争鸣 = 时代困局中的思想回应
+我国古代第一次思想文化发展的高峰</div>
+</section>
+
+<section class="slide">
+  <div class="center"><div class="hero">
+    <div class="badge" style="display:inline-block;margin-bottom:20px">推演结束</div>
+    <h1>百家争鸣</h1>
+    <div class="sub">不是简单罗列思想，<br>而是一个时代对“如何治理社会”的共同追问。</div>
+    <div class="quote" style="text-align:left">思考：如果你是战国国君，你会选择哪一家？你会怎样修正它？</div>
+  </div></div>
+</section>
+
+</div>
+<div class="slideNo" id="slideNo"></div>
+<div class="nav"><button onclick="prevSlide()">上一页</button><button onclick="nextSlide()">下一页</button><button onclick="toggleFull()">全屏</button></div>
+<div class="progress" id="progress"></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let current=0;
+function show(i){if(i<0||i>=slides.length)return;slides[current].classList.remove('active');current=i;slides[current].classList.add('active');update()}
+function update(){document.getElementById('slideNo').textContent=(current+1)+' / '+slides.length;document.getElementById('progress').style.width=((current+1)/slides.length*100)+'%'}
+function nextSlide(){show(current+1)}function prevSlide(){show(current-1)}function toggleFull(){if(!document.fullscreenElement){document.documentElement.requestFullscreen()}else{document.exitFullscreen()}}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){nextSlide()}if(e.key==='ArrowLeft'){prevSlide()}if(e.key.toLowerCase()==='f'){toggleFull()}});
+function crisis(text){document.getElementById('crisisOut').innerHTML='<b class="gold">危机判断：</b>'+text+'<br><span class="muted">提示：不同判断会引向不同治国方案。</span>'}
+const schoolData={
+ru:{cls:'ok',text:'<b class="gold">儒家方案：</b>以仁和礼治理国家。结果：民心较稳，秩序改善。新问题：强国速度较慢。',opts:[['坚持德政','民心较稳，但争霸中见效较慢。'],['补充法令','礼法并用，秩序与效率兼顾。'],['转向强力治理','说明儒家理想会遇到现实压力。']]},
+dao:{cls:'blue',text:'<b class="gold">道家方案：</b>减少干预，无为而治。结果：百姓减负，社会休养。新问题：国家执行力不足。',opts:[['继续无为','适合休养，但难独自应对争霸。'],['加入管理','减负同时保留基本国家能力。'],['转向强力路线','说明道家思想有现实局限。']]},
+mo:{cls:'purple',text:'<b class="gold">墨家方案：</b>兼爱非攻，尚贤节用。结果：浪费减少，百姓支持。新问题：强敌不会因非攻而停战。',opts:[['坚持非攻','理想可贵，但阻力很大。'],['加强防御','务实墨家，兼顾民生与自保。'],['转向强国','说明理想会受争霸现实挤压。']]},
+fa:{cls:'warn',text:'<b class="gold">法家方案：</b>以法治国，强化君权。结果：效率提升，国力增强。新问题：法令过严会加重社会压力。',opts:[['继续高压','短期强国，长期隐患较大。'],['减轻负担','保留效率，避免过度压迫。'],['德教安民','法主德辅，吸收多家思想。']]}
+};
+function school(k){const d=schoolData[k];const out=document.getElementById('schoolOut');out.className='feedback '+d.cls;out.innerHTML=d.text+'<br><span class="muted">请选择下一步调整策略。</span>';const box=document.getElementById('secondChoice');box.style.display='grid';box.innerHTML='';d.opts.forEach((o,idx)=>{const b=document.createElement('button');b.className='btn';b.innerHTML='<span class="lb">'+String.fromCharCode(65+idx)+'</span>'+o[0];b.onclick=()=>{out.innerHTML=d.text+'<hr style="border-color:#3b2d1d;margin:12px 0"><b class="gold">'+o[1]+'</b><br><span class="muted">小结：看它回应了什么时代问题，而不是简单判断对错。</span>'};box.appendChild(b)})}
+update();
+</script>
+</body>
+</html>
